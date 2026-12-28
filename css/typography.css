@@ -52,9 +52,11 @@ sub {
   font-size: var(--font-size-small);
 }
 
+/* START snippet */
 code {
   font-family: var(--font-mono);
 }
+/* END snippet */
 
 /* Form elements */
 

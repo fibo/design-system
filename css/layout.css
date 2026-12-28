@@ -30,6 +30,7 @@ img {
   display: block;
 }
 
+/* START snippet */
 code {
   padding: var(--size-1) var(--size-2);
 }
@@ -41,6 +42,7 @@ pre {
     padding: 0;
   }
 }
+/* END snippet */
 
 /* Form elements */
 

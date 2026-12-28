@@ -12,6 +12,7 @@
     "test": "node --test"
   },
   "devDependencies": {
+    "codinj": "0.1.1",
     "markdown-it": "14.1.1"
   }
 }

@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, extname, join, parse } from 'node:path'
+import { processPath } from 'codinj'
 import markdownItParser from 'markdown-it'
 
 const rootDir = dirname(import.meta.dirname)
@@ -10,6 +11,7 @@ const rootDir = dirname(import.meta.dirname)
  * Input files can be in html/ or doc/ folder according to the extension.
  */
 const pages = [
+  'code.md',
   'colors.md',
   'favicon.md',
   'homepage.html',
@@ -20,19 +22,23 @@ const pages = [
 
 const markdownIt = markdownItParser({ html: true })
 
+function stripComments(html) {
+  return html.replace(/<!--[\s\S]*?-->/g, '')
+}
+
 async function getHtml(fileName) {
   const extension = extname(fileName)
 
   // If it is an HTML file, just strip the comments.
   if (extension === '.html') {
     const content = await readFile(join('html', fileName), 'utf-8')
-    return content.replace(/<!--[\s\S]*?-->/g, '')
+    return stripComments(content)
   }
 
-  // If it is a markdown, convert it to HTML.
+  // If it is a markdown, convert it to HTML. Snippet markers are comments.
   if (extension === '.md') {
     const content = await readFile(join('doc', fileName), 'utf-8')
-    return markdownIt.render(content)
+    return stripComments(markdownIt.render(content))
   }
 }
 
@@ -61,6 +67,9 @@ ${content}</body>
 }
 
 export async function generatePages() {
+  // Inject CSS snippets in docs.
+  await processPath('doc')
+
   for (const fileName of pages) {
     await generatePage(fileName)
   }

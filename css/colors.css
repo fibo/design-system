@@ -35,10 +35,22 @@ blockquote {
   color: var(--ink-3);
 }
 
+/* START snippet */
 code,
 pre {
   background: var(--paper-code);
 }
+
+::selection {
+  background: var(--paper-3);
+}
+
+code::selection,
+pre::selection {
+  background: var(--ink-2);
+  color: var(--paper-1);
+}
+/* END snippet */
 
 /* Form elements */
 

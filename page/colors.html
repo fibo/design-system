@@ -31,14 +31,28 @@ Same when you create a website: imagine to have <em>paper</em> that can be white
 </code></pre>
 <p>Notice that the snippet above is using pure black and pure white.
 Pure neutral grays look flat. You may want to mix a bit of color, like blue, purple or the brand color into your <em>shades of grays</em>.</p>
+<h2>Code and selection</h2>
 <p>Code can have its own paper, with a subtle color that sets it apart from the text around it.</p>
 <pre><code>:root {
   --paper-code: #f5f5f5;
 }
+</code></pre>
+<p>Selection can use the same palette. Selected text gets a darker paper, so that the ink is still readable. Selected code swaps paper and ink.</p>
+<p>Try to select this text, then <code>this code</code> or the snippet below.</p>
 
-code,
+<pre><code class="language-css">code,
 pre {
   background: var(--paper-code);
+}
+
+::selection {
+  background: var(--paper-3);
+}
+
+code::selection,
+pre::selection {
+  background: var(--ink-2);
+  color: var(--paper-1);
 }
 </code></pre>
 </body>

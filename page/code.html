@@ -1,0 +1,64 @@
+<!doctype html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>&lrm;</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../css/typography.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/colors.css" />
+</head>
+<body>
+<h1>Code</h1>
+<p>Code can be inline, like <code>npm start</code>, or in a block.</p>
+<pre><code class="language-js">function greet(name) {
+  return `Hello ${name}`
+}
+</code></pre>
+<p>Use the <code>code</code> tag for inline code. Wrap it in a <code>pre</code> tag to get a block, which preserves spaces and new lines. Markdown does it for you.</p>
+<h2>Font</h2>
+<p>Use a <em>monospaced font</em>, so that characters are aligned in columns.</p>
+
+<pre><code class="language-css">code {
+  font-family: var(--font-mono);
+}
+</code></pre>
+
+<h2>Padding</h2>
+<p>Leave some space between the code and the edge of its background. The <code>code</code> inside a <code>pre</code> needs no padding, otherwise it would be added to the one of the block.</p>
+
+<pre><code class="language-css">code {
+  padding: var(--size-1) var(--size-2);
+}
+
+pre {
+  padding: var(--size-4);
+
+  code {
+    padding: 0;
+  }
+}
+</code></pre>
+
+<h2>Colors</h2>
+<p>A subtle background is enough to tell code from text. Selected code has its own color too, see <a href="../page/colors.html">colors</a>.</p>
+
+<pre><code class="language-css">code,
+pre {
+  background: var(--paper-code);
+}
+
+::selection {
+  background: var(--paper-3);
+}
+
+code::selection,
+pre::selection {
+  background: var(--ink-2);
+  color: var(--paper-1);
+}
+</code></pre>
+
+<h2>Snippets</h2>
+<p>The CSS snippets in this page are not copied by hand: <a href="https://github.com/fibo/codinj">codinj</a> injects them from the stylesheets used by this page. So the documentation always shows the code that is really used.</p>
+</body>
