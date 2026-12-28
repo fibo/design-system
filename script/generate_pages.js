@@ -39,9 +39,8 @@ async function getHtml(fileName) {
 const head = await getHtml('_head.html', 'utf-8')
 
 function getHead(pageName) {
-  let CSS_DIR = './css'
-  if (pageName !== 'homepage') CSS_DIR = '.' + CSS_DIR
-  return head.replaceAll('CSS_DIR', CSS_DIR)
+  const ROOT_DIR = pageName === 'homepage' ? '.' : '..'
+  return head.replaceAll('ROOT_DIR', ROOT_DIR)
 }
 
 function outputPath(pageName) {
