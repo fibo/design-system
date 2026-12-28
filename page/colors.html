@@ -31,4 +31,14 @@ Same when you create a website: imagine to have <em>paper</em> that can be white
 </code></pre>
 <p>Notice that the snippet above is using pure black and pure white.
 Pure neutral grays look flat. You may want to mix a bit of color, like blue, purple or the brand color into your <em>shades of grays</em>.</p>
+<p>Code can have its own paper, with a subtle color that sets it apart from the text around it.</p>
+<pre><code>:root {
+  --paper-code: #f5f5f5;
+}
+
+code,
+pre {
+  background: var(--paper-code);
+}
+</code></pre>
 </body>

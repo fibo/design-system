@@ -25,3 +25,14 @@ The CSS variable names could follow this metaphore. You can start with something
 
 Notice that the snippet above is using pure black and pure white.
 Pure neutral grays look flat. You may want to mix a bit of color, like blue, purple or the brand color into your _shades of grays_.
+
+Code can have its own paper, with a subtle color that sets it apart from the text around it.
+
+    :root {
+      --paper-code: #f5f5f5;
+    }
+
+    code,
+    pre {
+      background: var(--paper-code);
+    }
