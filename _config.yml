@@ -3,7 +3,6 @@ encoding: utf-8
 exclude:
   - .editorconfig
   - .npmrc
-  - .prettierrc.js
   - AGENTS.md
   - LICENSE
   - README.md

@@ -20,4 +20,4 @@ npm start
 
 ## Indentation
 
-Use [Prettier](https://prettier.io/) to handle indentation. You can launch it with `npm run prettier`.
+Indentation is defined in [.editorconfig](../.editorconfig). There is no code formatter.

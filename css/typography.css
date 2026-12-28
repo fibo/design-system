@@ -1,15 +1,9 @@
 :root {
   /* System Font stacks from modernfontstacks.com */
   --font-sans: system-ui, sans-serif;
-  --font-sans2:
-    Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium',
-    'Nimbus Sans Narrow', sans-serif-condensed, sans-serif;
-  --font-serif:
-    Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small',
-    serif;
-  --font-mono:
-    ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas,
-    'DejaVu Sans Mono', monospace;
+  --font-sans2: Bahnschrift, 'DIN Alternate', 'Franklin Gothic Medium', 'Nimbus Sans Narrow', sans-serif-condensed, sans-serif;
+  --font-serif: Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small', serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
 
   /* Font sizes based on Golden Section */
   --font-size: 16px;
@@ -32,12 +26,7 @@ body {
   font-size: var(--font-size);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
 }
 
@@ -50,9 +39,7 @@ h2 {
 h3 {
   font-size: var(--font-size-3);
 }
-h4,
-h5,
-h6 {
+h4, h5, h6 {
   font-size: var(--font-size-4);
 }
 
@@ -80,8 +67,7 @@ textarea {
   font-size: var(--font-size);
 }
 
-input,
-textarea {
+input, textarea {
   font-family: var(--font-sans);
 }
 

@@ -9,11 +9,9 @@
   "scripts": {
     "generate_pages": "node script/generate_pages.js",
     "prepare": "node script/prepare.js",
-    "prettier": "prettier --write .",
     "test": "node --test"
   },
   "devDependencies": {
-    "markdown-it": "14.1.1",
-    "prettier": "3.8.1"
+    "markdown-it": "14.1.1"
   }
 }

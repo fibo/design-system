@@ -1,8 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, extname, join, parse } from 'node:path'
 import markdownItParser from 'markdown-it'
-import * as prettier from 'prettier'
-import prettierConfig from '../.prettierrc.js'
 
 const rootDir = dirname(import.meta.dirname)
 
@@ -55,11 +53,10 @@ async function generatePage(inputfileName) {
   const pageName = parse(inputfileName).name
   const content = await getHtml(inputfileName)
 
-  const html = await prettier.format(
-    `<!doctype html>
-    ${getHead(pageName)}<body>${content}</body>`,
-    { parser: 'html', ...prettierConfig }
-  )
+  const html = `<!doctype html>
+${getHead(pageName)}<body>
+${content}</body>
+`
 
   await writeFile(outputPath(pageName), html)
 }
